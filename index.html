@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a2b">
+  <meta name="description" content="MAHMADALI SECURITY ULTIMATE">
+  <title>MAHMADALI SECURITY ULTIMATE</title>
+  <style>
+    :root{color-scheme:dark;font-family:Arial,sans-serif;background:#071a2b;color:#f5fbff}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 70% 20%,#123b48 0,transparent 45%),#071a2b}
+    main{width:min(100%,560px);padding:clamp(28px,7vw,52px);border:1px solid #244554;border-radius:24px;background:#0b2232;box-shadow:0 24px 80px #020d18aa;text-align:center}
+    .mark{width:58px;height:58px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #4fe1a255;border-radius:18px;color:#4fe1a2;font-size:25px;font-weight:800}
+    h1{margin:0;color:#f5fbff;font-size:clamp(20px,5vw,28px);letter-spacing:.02em}
+    h1 span{display:block;margin-top:5px;color:#4fe1a2;font-size:.78em}
+    p{margin:22px 0;color:#b8cbd3;line-height:1.7}
+    a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0 20px;border-radius:12px;background:#4fe1a2;color:#071a2b;font-weight:700;text-decoration:none}
+    a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .hint{margin:18px 0 0;color:#91a9b5;font-size:13px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">MS</div>
+    <h1>MAHMADALI <span>SECURITY ULTIMATE</span></h1>
+    <p id="entry-message" role="status" aria-live="polite">Версияи пурраи сайт кушода мешавад…</p>
+    <a id="site-link" href="/">Кушодани сайт</a>
+    <p class="hint">Каталог, Admin, Apps, видеоҳо ва маълумоти серверӣ аз барномаи Next.js истифода мебаранд.</p>
+  </main>
+  <script>
+    (() => {
+      const message = document.getElementById("entry-message");
+      const link = document.getElementById("site-link");
+
+      if (location.protocol === "file:") {
+        location.replace("http://localhost:3000/");
+        return;
+      }
+
+      if (/\/index\.html$/i.test(location.pathname)) {
+        const home = new URL("./", location.href);
+        home.search = location.search;
+        home.hash = location.hash;
+        location.replace(home.href);
+        return;
+      }
+
+      message.textContent = "Ин файл танҳо даромадгоҳ аст. Барои версияи пурра барномаро дар сервери Next.js кушоед.";
+      link.href = "/";
+    })();
+  </script>
+</body>
+</html>
